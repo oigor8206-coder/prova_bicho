@@ -1,20 +1,25 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+import { useState } from 'react';
+
+import Cadastro from './Cadastro';
+
+const Stack = createNativeStackNavigator();
 
 export default function App() {
+  const [animais, setAnimais] = useState([
+    { id: '1', nome: 'Rex', especie: 'Cão', idade: '2', sexo: 'Macho' },
+    { id: '2', nome: 'Mia', especie: 'Gato', idade: '1', sexo: 'Fêmea' },
+    { id: '3', nome: 'Pé de Pano', especie: 'Cavalo', idade: '5', sexo: 'Macho' },
+  ]);
+
   return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <NavigationContainer>
+      <Stack.Navigator initialRouteName="Cadastro">
+        <Stack.Screen name="Cadastro">
+          {(props) => <Cadastro {...props} animais={animais} setAnimais={setAnimais} />}
+        </Stack.Screen>
+      </Stack.Navigator>
+    </NavigationContainer>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
